@@ -6,8 +6,8 @@
 
 <!-- =====================================================================
      WORK - TEST VERSION  (work/alt.html)
-     The same trial as discography/alt.html: the text column on the left, a picture beside a
-     compact list. The list comes from "projects" in assets/site.js, in that order; a row
+     The same trial as discography/alt.html: the text column on the left, an uncropped picture with the project's details in a dark
+     canvas, beside a compact list with the dark bar under the pointer. The list comes from "projects" in assets/site.js, in that order; a row
      opens its project page. The real Work page (work/index.html) is untouched.
      ===================================================================== -->
 <script>
@@ -27,7 +27,26 @@ const PAGE = {
 /* this page's columns: year, title, type (grey), role (grey) */
 :root{--cols:4em minmax(0,20em) minmax(0,13em) minmax(0,12em);--cols-m:4em minmax(0,20em)}
 a.row{color:inherit;text-decoration:none;cursor:pointer}
-.pic img{object-fit:cover}
+
+/* rows: the dark bar under the pointer, as on the real Work page (no fading here) */
+.row{padding:.3em .5em;margin:0 -.5em}
+.list:hover .row{opacity:1}
+.list{width:max-content;max-width:100%}            /* the bar ends with the last column */
+.list .row:hover,.list .row:focus-visible{background:var(--ink);color:var(--paper)}
+.list .row:hover .dim,.list .row:focus-visible .dim{opacity:.7}
+
+/* the canvas: dark panel with the picture uncropped and the project's details */
+.panel{background:var(--ink);color:var(--paper)}
+.panel .im{min-height:4em}
+.panel img{display:block;width:100%;height:auto}
+.panel img[hidden]{display:none}
+.panel .body{padding:.7em .8em .9em}
+.panel p{margin:0}
+.panel .meta{opacity:.6;margin:.25em 0 .9em}
+.panel .open{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.panel .open[hidden],.panel .soon[hidden]{display:none}
+.panel .soon{opacity:.6}
+@media (max-width:760px){.row{margin:0;padding:0 0 .9em}.list .row:hover{background:none;color:inherit}}
 </style>
 </head>
 <body>
@@ -36,8 +55,14 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}
   <div class="tabs-side" id="tabs-side"><div class="tab-side" id="tab-side" aria-hidden="true"></div></div>
 
   <div class="cols">
-    <aside class="side" aria-hidden="true">
-      <div class="pic"><img id="pic" alt="" hidden></div>
+    <aside class="side panel" aria-live="polite">
+      <div class="im"><img id="pic" alt="" hidden></div>
+      <div class="body">
+        <p id="p-title"></p>
+        <p class="meta" id="p-meta"></p>
+        <a class="open" id="p-open">Open →</a>
+        <span class="soon" id="p-soon">Page coming</span>
+      </div>
     </aside>
     <main>
       <h1 class="sr" id="h1"></h1>
@@ -76,7 +101,14 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}
       row.appendChild(el('span', null, p.title));
       row.appendChild(el('span', 'dim opt', p.type));
       row.appendChild(el('span', 'dim opt', p.role));
-      function show(){ setPic(p.image ? root + p.image : ''); }
+      function show(){
+        setPic(p.image ? root + p.image : '');
+        $('p-title').textContent = p.title;
+        $('p-meta').textContent = [p.year, p.type, p.role].filter(Boolean).join(' \u00b7 ');
+        $('p-open').hidden = !p.link; $('p-soon').hidden = !!p.link;
+        if (p.link) $('p-open').href = root + p.link;
+      }
+      if (!$('p-title').textContent) show();          // the first project fills the canvas on arrival
       row.addEventListener('mouseenter', show); row.addEventListener('focus', show);
       $('list').appendChild(row);
     });
