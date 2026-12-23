@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- =====================================================================
+     WORK - TEST VERSION  (work/alt.html)
+     The same trial as discography/alt.html: the text column on the left, a picture beside a
+     compact list. The list comes from "projects" in assets/site.js, in that order; a row
+     opens its project page. The real Work page (work/index.html) is untouched.
+     ===================================================================== -->
+<script>
+const PAGE = {
+  root: "../",
+  browserTitle: "Work (test) — Global Overgroove",
+  sideTab: "WORK",
+  heading: "Work"
+};
+</script>
+
+<title>Work (test) — Global Overgroove</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/alt.css">
+<script src="../assets/site.js"></script>
+<style>
+/* this page's columns: year, title, type (grey), role (grey) */
+:root{--cols:4em minmax(0,20em) minmax(0,13em) minmax(0,12em);--cols-m:4em minmax(0,20em)}
+a.row{color:inherit;text-decoration:none;cursor:pointer}
+.pic img{object-fit:cover}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <nav class="site" id="site"></nav>
+  <div class="tabs-side" id="tabs-side"><div class="tab-side" id="tab-side" aria-hidden="true"></div></div>
+
+  <div class="cols">
+    <aside class="side" aria-hidden="true">
+      <div class="pic"><img id="pic" alt="" hidden></div>
+    </aside>
+    <main>
+      <h1 class="sr" id="h1"></h1>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/base.js"></script>
+<script>/* test only: the menu's Work and Discography open the test pages */
+[].forEach.call(document.querySelectorAll('.site-menu a'), function(a){ a.href = a.getAttribute('href').replace(/(work|discography)\/index\.html$/, '$1/alt.html'); });</script>
+<script>
+(function(){
+  try {
+    var C = PAGE, root = C.root || '', S = (typeof SITE !== 'undefined') ? SITE : {};
+    function $(id){ return document.getElementById(id); }
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    document.title = C.browserTitle; $('h1').textContent = C.heading; $('tab-side').textContent = C.sideTab;
+
+    var pic = $('pic'), want = '';
+    function setPic(src){
+      want = src; pic.hidden = true;
+      if (!src) return;
+      var im = new Image();
+      im.onload = function(){ if (want === src){ pic.src = src; pic.hidden = false; } };
+      im.src = src;
+    }
+
+    // in the order of "projects"; the year only where it changes
+    var last = null;
+    (S.projects || []).forEach(function(p){
+      var y = p.year === last ? '' : p.year; last = p.year;
+      var row = el(p.link ? 'a' : 'div', 'row');
+      if (p.link) row.href = root + p.link; else row.tabIndex = 0;
+      row.appendChild(el('span', 'dim yr', y));
+      row.appendChild(el('span', null, p.title));
+      row.appendChild(el('span', 'dim opt', p.type));
+      row.appendChild(el('span', 'dim opt', p.role));
+      function show(){ setPic(p.image ? root + p.image : ''); }
+      row.addEventListener('mouseenter', show); row.addEventListener('focus', show);
+      $('list').appendChild(row);
+    });
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
