@@ -7,7 +7,8 @@
 <!-- =====================================================================
      DISCOGRAPHY - TEST VERSION  (discography/alt.html)
      A trial of the pang list: one typeface, one size, no table lines, the year shown once,
-     a small cover that follows the row under the pointer. The real Discography page
+     a small cover beside the rows, shown for the row under the pointer, the full width on
+     pang's eight-column grid. The real Discography page
      (discography/index.html) is untouched; this page is not in the menu.
 
      For this test the releases are written here in mixed case. If this version is kept,
@@ -20,9 +21,6 @@ const PAGE = {
   browserTitle: "Discography (test) — Global Overgroove",
   sideTab: "DISCOGRAPHY",
   heading: "Discography",
-
-  /* the small line under the cover, for the row under the pointer */
-  discogsLabel: "Discogs",
 
   releases: [
     { artist: "Spitbender",          title: "Spin",                                  role: "Author, producer",            format: "Vinyl, 12\" LP",   label: "Perf",               year: "2026", cover: "discography/covers/spin.jpg", discogs: "" },
@@ -56,29 +54,44 @@ body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015e
 .nav-search input{font:500 var(--alt-size) var(--alt-face)}
 .tab-side{font:500 var(--alt-size)/1 var(--alt-face);letter-spacing:.015em;padding:10px 5px}
 
-/* same two columns as the rest of the site: cover on the left, the list on the right */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:start;margin-top:44px}
-.side{position:sticky;top:60px}
-.pic{width:calc((100% - 22px) / 2);aspect-ratio:1/1}
+/* pang's sheet: the full width on an eight-column grid. The menu starts on the second column,
+   where the list starts; the cover takes the first column, beside the rows */
+.page{max-width:none;padding:28px 56px 48px 24px}
+@media (min-width:761px){
+  .site{grid-template-columns:repeat(8,minmax(0,1fr));gap:0 24px}
+  .site-head{grid-column:1}
+  .site-menu{grid-column:2 / -1;margin-left:-9px}   /* the first word starts where the years start */
+}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 24px;align-items:start;margin-top:44px}
+.side{grid-column:1;position:sticky;top:60px}
+.pic{aspect-ratio:1/1}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic img[hidden]{display:none}
-.pic-note{margin:.7em 0 0;opacity:.5}
-.pic-note a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.pic-note a:hover{opacity:1}
+main{grid-column:2 / -1}
 
-/* the rows: year once (grey), artist, title, role (grey), format (grey) */
-.list{display:block}
-.row{display:grid;grid-template-columns:3.6em minmax(0,1.5fr) minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.1fr);gap:0 14px;padding:0 0 .55em;cursor:default}
+/* the rows: year once (grey), artist, title, role (grey), format (grey), on the same columns */
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px;padding:0 0 .55em;cursor:default}
+.row .c2{grid-column:span 2}
 .row .dim{opacity:.5}
 .row .yr:empty::before{content:"\00a0"}
 .list:hover .row{opacity:.45}
 .list .row:hover,.list .row:focus-visible{opacity:1;outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+/* medium screens: four columns, as on pang */
+@media (max-width:1180px) and (min-width:761px){
+  .site{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row .c2{grid-column:auto}
+  .row .opt{display:none}
+}
 @media (max-width:760px){
   body{--alt-size:13px;--alt-lh:1.3}
+  .page{padding:28px 56px 48px 20px}
   .cols{grid-template-columns:minmax(0,1fr);margin-top:24px}
   .side{display:none}
+  main{grid-column:1}
   .row{display:block;padding-bottom:.9em}
   .row>span{display:block}
   .row .yr:empty{display:none}
@@ -94,7 +107,6 @@ body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015e
   <div class="cols">
     <aside class="side" aria-live="polite">
       <div class="pic"><img id="pic" alt="" hidden></div>
-      <p class="pic-note" id="note"></p>
     </aside>
     <main>
       <h1 class="sr" id="h1"></h1>
@@ -120,13 +132,7 @@ body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015e
       im.onload = function(){ if (want === src){ pic.src = src; pic.hidden = false; } };
       im.src = src;
     }
-    function show(r){
-      setPic(r.cover ? root + r.cover : '');
-      var n = $('note'); n.textContent = '';
-      if (r.label) n.appendChild(document.createTextNode(r.label));
-      var dg = r.discogs || S.discogs;
-      if (dg){ if (r.label) n.appendChild(document.createTextNode(' \u00b7 ')); var a = el('a', null, C.discogsLabel + ' \u2197'); a.href = dg; a.target = '_blank'; a.rel = 'noopener'; n.appendChild(a); }
-    }
+    function show(r){ setPic(r.cover ? root + r.cover : ''); }   // the cover of the row under the pointer
 
     // newest first; the year only on the first release of each year
     var last = null, list = C.releases.map(function(r, i){ return { r: r, i: i }; })
@@ -135,15 +141,14 @@ body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015e
       var r = x.r, y = r.year === last ? '' : r.year; last = r.year;
       var row = el('div', 'row'); row.tabIndex = 0;
       row.appendChild(el('span', 'dim yr', y));
-      row.appendChild(el('span', null, r.artist));
-      row.appendChild(el('span', null, r.title || '\u2014'));
-      row.appendChild(el('span', 'dim', r.role));
-      row.appendChild(el('span', 'dim', r.format));
+      row.appendChild(el('span', 'c2', r.artist));
+      row.appendChild(el('span', 'c2', r.title || '\u2014'));
+      row.appendChild(el('span', 'dim opt', r.role));
+      row.appendChild(el('span', 'dim opt', r.format));
       row.addEventListener('mouseenter', function(){ show(r); });
       row.addEventListener('focus', function(){ show(r); });
       $('list').appendChild(row);
     });
-    show(list[0].r);
   } catch (e) { console.error(e); }
 })();
 </script>
