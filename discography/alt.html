@@ -69,9 +69,9 @@ body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015e
 .pic img[hidden]{display:none}
 main{grid-column:2 / -1}
 
-/* the rows: year once (grey), artist, title, role (grey), format (grey), on the same columns */
-.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px;padding:0 0 .55em;cursor:default}
-.row .c2{grid-column:span 2}
+/* the rows: year once (grey), artist, title, role (grey), format (grey) */
+/* compact: each column as wide as its longest entry needs, close together, from the second column on */
+.row{display:grid;grid-template-columns:4em minmax(0,12.5em) minmax(0,22em) minmax(0,14em) minmax(0,9em);justify-content:start;gap:0 24px;padding:0 0 .55em;cursor:default}
 .row .dim{opacity:.5}
 .row .yr:empty::before{content:"\00a0"}
 .list:hover .row{opacity:.45}
@@ -82,8 +82,7 @@ main{grid-column:2 / -1}
 @media (max-width:1180px) and (min-width:761px){
   .site{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cols{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .row{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .row .c2{grid-column:auto}
+  .row{grid-template-columns:4em minmax(0,12.5em) minmax(0,22em)}
   .row .opt{display:none}
 }
 @media (max-width:760px){
