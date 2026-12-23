@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- =====================================================================
+     DISCOGRAPHY - TEST VERSION  (discography/alt.html)
+     A trial of the pang list: one typeface, one size, no table lines, the year shown once,
+     a small cover that follows the row under the pointer. The real Discography page
+     (discography/index.html) is untouched; this page is not in the menu.
+
+     For this test the releases are written here in mixed case. If this version is kept,
+     they move back into "releases" in assets/site.js and this block goes.
+     ===================================================================== -->
+<script>
+const PAGE = {
+
+  root: "../",
+  browserTitle: "Discography (test) — Global Overgroove",
+  sideTab: "DISCOGRAPHY",
+  heading: "Discography",
+
+  /* the small line under the cover, for the row under the pointer */
+  discogsLabel: "Discogs",
+
+  releases: [
+    { artist: "Spitbender",          title: "Spin",                                  role: "Author, producer",            format: "Vinyl, 12\" LP",   label: "Perf",               year: "2026", cover: "discography/covers/spin.jpg", discogs: "" },
+    { artist: "Trasgo",              title: "Trasgo",                                role: "Producer, recording, mixing", format: "CD, LP",           label: "Not on label",       year: "2026", cover: "discography/covers/trasgo.jpg", discogs: "" },
+    { artist: "António Feiteira",    title: "Performing the Heimlich on an Ouroboros", role: "Co-producer, mixing",       format: "K7, EP",           label: "Eastern Nurseries",  year: "2025", cover: "discography/covers/AF.jpg", discogs: "" },
+    { artist: "Amuleto Apotropaico", title: "Amuleto Apotropaico",                   role: "Co-producer, mixing",         format: "Vinyl, 12\" LP",   label: "Perf",               year: "2025", cover: "discography/covers/Amuleto.jpg", discogs: "" },
+    { artist: "Ramrife",             title: "Desterrado",                            role: "Mastering",                   format: "CD-R, LP",         label: "Khthon",             year: "2025", cover: "discography/covers/ramrife_cover.jpg", discogs: "" },
+    { artist: "HHY & The Macumbas",  title: "Bom Sangue Mau",                        role: "Ft.",                         format: "Vinyl, LP",        label: "Horror Vector",      year: "2024", cover: "discography/covers/Macumbas.jpg", discogs: "" },
+    { artist: "VSO/VOLSK",           title: "Spiral System",                         role: "Co-author, producer",         format: "Digital, single",  label: "Mera",               year: "2020", cover: "discography/covers/Spyral.jpg", discogs: "" },
+    { artist: "VSO/VOLSK",           title: "Sacred Bonfire",                        role: "Co-author, producer",         format: "Digital, V/A",     label: "Arena Spa x FTP",    year: "2020", cover: "discography/covers/STT.jpg", discogs: "" },
+    { artist: "VSO/VOLSK",           title: "Acid Reign",                            role: "Co-author, producer",         format: "Digital, EP",      label: "Mera",               year: "2020", cover: "discography/covers/AcidReign.jpg", discogs: "" },
+    { artist: "VOLSK",               title: "Scorpio Rising",                        role: "Author, producer",            format: "CD, EP",           label: "Capital Decay",      year: "2019", cover: "discography/covers/ScorpioRising.jpg", discogs: "" },
+    { artist: "Julius Gabriel",      title: "Aetherhallen",                          role: "Mixing",                      format: "Digital, EP",      label: "Lovers & Lollipops", year: "2019", cover: "discography/covers/Julius.jpg", discogs: "" },
+    { artist: "Unknown",             title: "",                                      role: "Driver",                      format: "Archive",          label: "",                   year: "Ongoing", cover: "", discogs: "" }
+  ]
+};
+</script>
+
+<title>Discography (test) — Global Overgroove</title>
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/site.js"></script>
+<style>
+/* the pang face and size, on the whole page (Helvetica Neue Medium on Macs) */
+:root{--alt-size:10.5px;--alt-lh:1.2;
+  --alt-face:"Neue Haas Grotesk Text Pro","Neue Haas Unica","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --nav:var(--alt-face);--nav-mono:var(--alt-face)}
+body{font:500 var(--alt-size)/var(--alt-lh) var(--alt-face);letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+.site-title{font:500 var(--alt-size)/1.2 var(--alt-face);letter-spacing:.015em;text-transform:none}
+.site-menu a{font:500 var(--alt-size)/1.2 var(--alt-face);letter-spacing:.015em;text-transform:none}
+.nav-label{font:500 var(--alt-size) var(--alt-face);letter-spacing:.015em;text-transform:none}
+.nav-search input{font:500 var(--alt-size) var(--alt-face)}
+.tab-side{font:500 var(--alt-size)/1 var(--alt-face);letter-spacing:.015em;padding:10px 5px}
+
+/* same two columns as the rest of the site: cover on the left, the list on the right */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:start;margin-top:44px}
+.side{position:sticky;top:60px}
+.pic{width:calc((100% - 22px) / 2);aspect-ratio:1/1}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img[hidden]{display:none}
+.pic-note{margin:.7em 0 0;opacity:.5}
+.pic-note a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pic-note a:hover{opacity:1}
+
+/* the rows: year once (grey), artist, title, role (grey), format (grey) */
+.list{display:block}
+.row{display:grid;grid-template-columns:3.6em minmax(0,1.5fr) minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.1fr);gap:0 14px;padding:0 0 .55em;cursor:default}
+.row .dim{opacity:.5}
+.row .yr:empty::before{content:"\00a0"}
+.list:hover .row{opacity:.45}
+.list .row:hover,.list .row:focus-visible{opacity:1;outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:760px){
+  body{--alt-size:13px;--alt-lh:1.3}
+  .cols{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  .side{display:none}
+  .row{display:block;padding-bottom:.9em}
+  .row>span{display:block}
+  .row .yr:empty{display:none}
+  .list:hover .row{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <nav class="site" id="site"></nav>
+  <div class="tabs-side" id="tabs-side"><div class="tab-side" id="tab-side" aria-hidden="true"></div></div>
+
+  <div class="cols">
+    <aside class="side" aria-live="polite">
+      <div class="pic"><img id="pic" alt="" hidden></div>
+      <p class="pic-note" id="note"></p>
+    </aside>
+    <main>
+      <h1 class="sr" id="h1"></h1>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/base.js"></script>
+<script>
+(function(){
+  try {
+    var C = PAGE, root = C.root || '', S = (typeof SITE !== 'undefined') ? SITE : {};
+    function $(id){ return document.getElementById(id); }
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    document.title = C.browserTitle; $('h1').textContent = C.heading; $('tab-side').textContent = C.sideTab;
+
+    var pic = $('pic'), want = '';
+    function setPic(src){
+      want = src; pic.hidden = true;
+      if (!src) return;
+      var im = new Image();
+      im.onload = function(){ if (want === src){ pic.src = src; pic.hidden = false; } };
+      im.src = src;
+    }
+    function show(r){
+      setPic(r.cover ? root + r.cover : '');
+      var n = $('note'); n.textContent = '';
+      if (r.label) n.appendChild(document.createTextNode(r.label));
+      var dg = r.discogs || S.discogs;
+      if (dg){ if (r.label) n.appendChild(document.createTextNode(' \u00b7 ')); var a = el('a', null, C.discogsLabel + ' \u2197'); a.href = dg; a.target = '_blank'; a.rel = 'noopener'; n.appendChild(a); }
+    }
+
+    // newest first; the year only on the first release of each year
+    var last = null, list = C.releases.map(function(r, i){ return { r: r, i: i }; })
+      .sort(function(a, b){ return (parseInt(b.r.year, 10) || 0) - (parseInt(a.r.year, 10) || 0) || a.i - b.i; });
+    list.forEach(function(x){
+      var r = x.r, y = r.year === last ? '' : r.year; last = r.year;
+      var row = el('div', 'row'); row.tabIndex = 0;
+      row.appendChild(el('span', 'dim yr', y));
+      row.appendChild(el('span', null, r.artist));
+      row.appendChild(el('span', null, r.title || '\u2014'));
+      row.appendChild(el('span', 'dim', r.role));
+      row.appendChild(el('span', 'dim', r.format));
+      row.addEventListener('mouseenter', function(){ show(r); });
+      row.addEventListener('focus', function(){ show(r); });
+      $('list').appendChild(row);
+    });
+    show(list[0].r);
+  } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
